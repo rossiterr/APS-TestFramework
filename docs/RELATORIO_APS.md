@@ -90,7 +90,7 @@ Arquivo: `tests/ScholarshipEligibilityEvaluator.test.js`
 - **REJECTED (motivos diferentes):**
   - idade abaixo do mínimo
   - GPA abaixo do mínimo
-  - frequência abaixo do mínimo
+  - frequência abaixo do mínimo (teste de fronteira de `attendanceRate=74.9`)
   - cursos obrigatórios não concluídos
   - histórico disciplinar
 - **Teste de fronteira:**
