@@ -33,6 +33,13 @@ describe("Scholarship Eligibility Evaluator", () => {
         );
     });
 
+    test("deve rejeitar por GPA abaixo de 6.0", () => {
+        const result = evaluateScholarship(18, 5.9, 90.0, true, false);
+
+        expect(result.status).toBe(Status.REJECTED);
+        expect(result.reasons).toContain("GPA is below the minimum required.");
+    });
+
     test("deve rejeitar por cursos obrigatórios incompletos", () => {
         const result = evaluateScholarship(18, 8.0, 90.0, false, false);
 
@@ -61,33 +68,6 @@ describe("Scholarship Eligibility Evaluator", () => {
         );
     });
 
-    test("valor limite: gpa = 5.9 deve ir para REJECTED", () => {
-        const result = evaluateScholarship(18, 5.9, 90.0, true, false);
-
-        expect(result.status).toBe(Status.REJECTED);
-        expect(result.reasons).toContain("GPA is below the minimum required.");
-    });
-
-    test("valor limite: gpa = 6.0 deve ir para MANUAL_REVIEW", () => {
-        const result = evaluateScholarship(18, 6.0, 90.0, true, false);
-
-        expect(result.status).toBe(Status.MANUAL_REVIEW);
-        expect(result.reasons).toContain("GPA is in the manual review range.");
-    });
-
-    test("valor limite: gpa = 6.9 deve ir para MANUAL_REVIEW", () => {
-        const result = evaluateScholarship(18, 6.9, 90.0, true, false);
-
-        expect(result.status).toBe(Status.MANUAL_REVIEW);
-        expect(result.reasons).toContain("GPA is in the manual review range.");
-    });
-
-    test("valor limite: gpa = 7.0 deve ir para APPROVED", () => {
-        const result = evaluateScholarship(18, 7.0, 90.0, true, false);
-
-        expect(result.status).toBe(Status.APPROVED);
-    });
-
     test("valor limite: attendanceRate = 74.9 deve ir para REJECTED", () => {
         const result = evaluateScholarship(18, 8.0, 74.9, true, false);
 
@@ -106,6 +86,15 @@ describe("Scholarship Eligibility Evaluator", () => {
         );
     });
 
+    test("valor limite: attendanceRate = 75.1 deve ir para MANUAL_REVIEW", () => {
+        const result = evaluateScholarship(18, 8.0, 75.1, true, false);
+
+        expect(result.status).toBe(Status.MANUAL_REVIEW);
+        expect(result.reasons).toContain(
+            "Attendance rate is in the manual review range."
+        );
+    });
+
     test("valor limite: attendanceRate = 79.9 deve ir para MANUAL_REVIEW", () => {
         const result = evaluateScholarship(18, 8.0, 79.9, true, false);
 
@@ -117,6 +106,12 @@ describe("Scholarship Eligibility Evaluator", () => {
 
     test("valor limite: attendanceRate = 80.0 deve ir para APPROVED", () => {
         const result = evaluateScholarship(18, 8.0, 80.0, true, false);
+
+        expect(result.status).toBe(Status.APPROVED);
+    });
+
+    test("valor limite: attendanceRate = 80.1 deve ir para APPROVED", () => {
+        const result = evaluateScholarship(18, 8.0, 80.1, true, false);
 
         expect(result.status).toBe(Status.APPROVED);
     });

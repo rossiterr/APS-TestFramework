@@ -47,20 +47,20 @@ As entradas relevantes e suas classes de equivalência foram:
 
 ---
 
-## 3) Valores limite considerados
+## 3) Valores limite - Teste de Fronteira
 
-Foram priorizados limites das decisões:
+Foi priorizado a seguinte fronteira entre rejeição e revisão:
 
-- `gpa = 5.9` (fronteira entre rejeição e revisão)
-- `gpa = 6.0` (fronteira entre rejeição e revisão)
-- `gpa = 6.9` (fronteira entre revisão e aprovação)
-- `gpa = 7.0` (fronteira entre revisão e aprovação)
-- `attendanceRate = 74.9` (fronteira entre rejeição e revisão)
-- `attendanceRate = 75.0` (fronteira entre rejeição e revisão)
-- `attendanceRate = 79.9` (fronteira entre revisão e aprovação)
-- `attendanceRate = 80.0` (fronteira entre revisão e aprovação)
+- `attendanceRate = 74.9` 
+- `attendanceRate = 75.0` 
+- `attendanceRate = 75.1`
+- `attendanceRate = 79.9` 
+- `attendanceRate = 80.0` 
+- `attendanceRate = 80.1`
 
-Também foi exercitada parte da fronteira de idade no fluxo de revisão (`age = 17`) e rejeição (`age = 15`).
+Vale ressaltar que a fronteira de `attendanceRate` ainda está incompleta, visto que não há testes cobrindo valores inválidos como `attendanceRate` < 0.0 e `attendanceRate` > 100.0.
+
+Também foi exercitada parte da fronteira de idade no fluxo de revisão (`age = 17`) e rejeição (`age = 15`), e também parte da fronteira de gpa (`gpa = 5.9`).
 
 ---
 
@@ -93,15 +93,13 @@ Arquivo: `tests/ScholarshipEligibilityEvaluator.test.js`
   - frequência abaixo do mínimo
   - cursos obrigatórios não concluídos
   - histórico disciplinar
-- **Valores limite:**
-  - `gpa=5.9`
-  - `gpa=6.0`
-  - `gpa=6.9`
-  - `gpa=7.0`
+- **Teste de fronteira:**
   - `attendanceRate=74.9`
   - `attendanceRate=75.0`
+  - `attendanceRate=75.1`
   - `attendanceRate=79.9`
   - `attendanceRate=80.0`
+  - `attendanceRate=80.1`
 - **Entradas inválidas:**
   - `gpa=NaN`
   - `attendanceRate=NaN`
@@ -125,8 +123,8 @@ Isso fornece boa confiança comportamental e estrutural para a lógica atual.
 
 Na configuração atual da suíte (com os testes de `NaN` como testes normais), o resultado é:
 
-- **Total:** 18 testes
-- **Aprovados:** 16
+- **Total:** 15 testes
+- **Aprovados:** 13
 - **Falhos:** 2
 
 Os dois casos que falham são:
@@ -140,4 +138,4 @@ Essas falhas evidenciam um defeito real no sistema-base: `validateInputs` não b
 
 ## 7) Que tipos de falhas ainda poderiam passar despercebidos?
 
-Combinações espécificas que não foram testadas juntas, outras falhas a partir de tipos inválidos ou com valores extremos, entre outras.
+Combinações específicas que não foram testadas juntas, outras falhas a partir de tipos inválidos ou com valores extremos, entre outras.
