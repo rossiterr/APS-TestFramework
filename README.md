@@ -23,10 +23,10 @@ Comando principal:
 npm test
 ```
 
-Esse comando executa toda a suíte definida em `ScholarshipEligibilityEvaluator.test.js`.
+Esse comando executa toda a suíte definida em `tests/ScholarshipEligibilityEvaluator.test.js`.
 
 ## Estrutura
 
-- `ScholarshipEligibilityEvaluator.js`: sistema-base (não alterado)
-- `ScholarshipEligibilityEvaluator.test.js`: suíte de testes automatizados
-- `RELATORIO_APS.md`: relatório de adequação da suíte
+- `src/ScholarshipEligibilityEvaluator.js`: sistema-base (não alterado)
+- `tests/ScholarshipEligibilityEvaluator.test.js`: suíte de testes automatizados
+- `docs/RELATORIO_APS.md`: relatório de adequação da suíte

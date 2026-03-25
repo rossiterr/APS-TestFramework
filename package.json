@@ -2,7 +2,7 @@
   "name": "aps-scholarship-evaluator",
   "version": "1.0.0",
   "description": "APS - Testes automatizados e adequação de testes com Jest",
-  "main": "ScholarshipEligibilityEvaluator.js",
+  "main": "src/ScholarshipEligibilityEvaluator.js",
   "scripts": {
     "test": "jest --runInBand"
   },
